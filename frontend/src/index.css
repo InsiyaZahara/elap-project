@@ -1,0 +1,118 @@
+/* ─── ELAP Design System ─────────────────────────────── */
+:root {
+  --bg-base:       #0f172a;
+  --bg-surface:    #1e293b;
+  --bg-elevated:   #273548;
+  --bg-highlight:  #2d3f55;
+
+  --accent:        #38bdf8;
+  --accent-dim:    #0ea5e920;
+  --accent-hover:  #7dd3fc;
+
+  --green:         #4ade80;
+  --green-dim:     #4ade8015;
+  --amber:         #fbbf24;
+  --amber-dim:     #fbbf2415;
+  --red:           #f87171;
+  --red-dim:       #f8717115;
+  --purple:        #a78bfa;
+  --purple-dim:    #a78bfa15;
+
+  --text-primary:  #f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-tertiary: #475569;
+
+  --border:        #1e3a5220;
+  --border-soft:   #334155;
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.35);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.45);
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-display: 'Fraunces', serif;
+
+  --sidebar-w: 220px;
+  --topbar-h:  60px;
+}
+
+/* ─── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+input, textarea, select { font-family: inherit; outline: none; border: none; }
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 99px; }
+
+/* ─── Utility classes ────────────────────────────────── */
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+/* ─── Animations ─────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%,100% { opacity:1; } 50% { opacity:.5; }
+}
+
+.fade-up  { animation: fadeUp  .35s ease both; }
+.fade-in  { animation: fadeIn  .25s ease both; }
+
+/* Stagger utility */
+.delay-1 { animation-delay:.05s; }
+.delay-2 { animation-delay:.10s; }
+.delay-3 { animation-delay:.15s; }
+.delay-4 { animation-delay:.20s; }
+.delay-5 { animation-delay:.25s; }
+
+/* ─── Mobile responsive overrides ──────────────────────── */
+@media (max-width: 767px) {
+  :root {
+    --topbar-h: 52px;
+  }
+
+  /* Tables scroll horizontally on mobile */
+  .mobile-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Stack grids on mobile */
+  .mobile-stack {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Smaller page padding */
+  .page-pad { padding: 0.75rem !important; }
+
+  /* Full width buttons on mobile */
+  .mobile-full { width: 100% !important; }
+
+  /* Hide desktop-only elements */
+  .desktop-only { display: none !important; }
+}
+
+@media (min-width: 768px) {
+  /* Hide mobile-only elements */
+  .mobile-only { display: none !important; }
+}
